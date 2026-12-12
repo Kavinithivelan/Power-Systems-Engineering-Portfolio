@@ -46,11 +46,6 @@ Ensure the output directories exist or are created by the scripts.
 - Voltage comparison plot.
 - Engineering report with actual results.
 
-## Results and validation
-Populate this section with the actual outputs from your run. Record solver algorithm, initialisation, tolerance, iteration limit, convergence status, bus voltage magnitudes/angles and line losses/loading. Compare NR and GS only when both have converged.
-
-Do not copy expected or Day 2 values into the Day 3 results table as if they were newly calculated. The actual Day 3 output files were not present in the source material used to prepare this README.
-
 ## Engineering checks
 - Confirm both methods use identical network data.
 - Check convergence status and solver settings.

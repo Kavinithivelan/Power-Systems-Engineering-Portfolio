@@ -57,9 +57,6 @@ In per unit:
 6. Construct and verify Y-bus in MATLAB.
 7. Export and inspect bus and line results.
 
-## Results
-Add the actual pandapower CSV outputs and voltage-profile figure here. The source report available during documentation preparation did not contain completed numerical result tables, so no bus voltage or loss values are asserted in this README.
-
 ## Assumptions and limitations
 - Balanced three-phase steady-state operation.
 - Line shunt capacitance and conductance neglected.
