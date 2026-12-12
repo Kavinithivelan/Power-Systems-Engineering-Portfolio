@@ -1,45 +1,60 @@
-# Day 1 – Power Systems Software Setup and Introductory Two-Bus Load Flow
+# Day 1 — Power System Modelling Fundamentals
 
-## Overview
-Day 1 establishes the software environment and project workflow for practical power-system studies. An introductory two-bus steady-state network is modelled using Python and pandapower.
+## Objective
+Create a basic two-bus power-system model in Python/pandapower, run a load-flow calculation and interpret the resulting bus voltages, line loading and losses.
 
-## Objectives
-- Prepare Python, pandapower and MATLAB/Simulink.
-- Organize a reproducible project workspace.
-- Model a reference bus, branch and load bus.
-- Execute an introductory AC load-flow calculation.
-- Inspect solver convergence and network results.
+## Engineering purpose
+A network model represents buses, sources, loads and branches mathematically. Engineers use it to predict operating conditions before connecting new loads, changing equipment or expanding a feeder. The two-bus case introduces the modelling workflow used in later load-flow and planning studies.
 
-## Tools
-- Python
-- pandapower
-- MATLAB / Simulink
-- VS Code or another Python IDE
+## Model structure
+- Bus 1: slack/reference source bus.
+- Bus 2: load bus.
+- One line connecting the buses.
+- One load represented by active power P and reactive power Q.
 
-## Network
-A two-bus model consisting of a slack/reference bus, one branch and one PQ load bus.
+| Parameter | Value |
+|---|---|
+| Number of buses | 2 |
+| Slack bus | Bus 1 |
+| Load bus | Bus 2 |
+| Nominal voltage | `[from script]` |
+| Load active power | `[from script]` |
+| Load reactive power | `[from script]` |
+| Line impedance / length | `[from script]` |
 
-> **Reproducibility note:** Use the exact voltage level, line parameters, load and base values from the Day 1 Python script. These numerical inputs were not available in the source material used to prepare this README, so they are intentionally not guessed here.
+## Core equations
+Three-phase complex power:
+\[
+S=P+jQ,\qquad |S|=\sqrt{P^2+Q^2}
+\]
+Power factor:
+\[
+PF=\frac{P}{|S|}=\cos\phi
+\]
+Balanced three-phase line current:
+\[
+I_L=\frac{|S|}{\sqrt3 V_{LL}}
+\]
 
-## Run
-From the Day 1 project directory:
+The slack bus establishes the voltage-angle reference and balances the real and reactive power mismatch, including network losses.
+
+## Implementation
+Run the script from the project root, using its actual filename. Example:
 ```bash
-python code/two_bus_load_flow.py
+python day1_two_bus_loadflow.py
 ```
-Adjust the script filename to match the file in your repository.
 
-## Expected evidence
-- Source Python script.
-- Solver convergence status.
-- Bus voltage magnitude and angle.
-- Branch power flow and losses.
-- Screenshot or exported result table.
+## Engineering interpretation
+- Explain the voltage difference between the source and load buses using line impedance and load current.
+- Check that power flows in the expected direction.
+- Check whether losses are plausible for the model.
+- Identify the quantities an engineer would monitor on a real feeder: bus voltage, line current/loading, active/reactive power flow and losses.
 
-## Engineering checks
-- Confirm that the power-flow solver converged.
-- Check the voltage profile against the specified operating assumptions.
-- Verify source power against load demand plus network losses, accounting for sign conventions.
-
-## Limitations
-This is a simplified balanced steady-state model. It is not a field measurement and does not represent transient or protection behaviour.
-
+## Validation checklist
+- [ ] Correct bus voltage levels and bus connectivity.
+- [ ] Slack bus correctly assigned.
+- [ ] P and Q entered with consistent units.
+- [ ] Line length and impedance units checked.
+- [ ] Load flow converges.
+- [ ] Voltage and loading results are physically plausible.
+- [ ] Actual output files are saved.
